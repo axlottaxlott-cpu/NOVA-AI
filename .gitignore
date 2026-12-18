@@ -5,3 +5,7 @@ __pycache__/
 platform.db
 *.sqlite3
 dist/
+client/node_modules/
+client/android/.gradle/
+client/android/**/build/
+client/android/local.properties
