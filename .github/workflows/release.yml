@@ -1,0 +1,29 @@
+name: Release NOVA AI
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source
+        run: python -m py_compile "NOVA AI.py" nova_ai.py
+      - name: Package source
+        run: zip -r NOVA-AI-platform.zip . -x '.git/*' '*.pyc' '__pycache__/*' 'platform.db'
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.0
+          name: NOVA AI v2.0.0
+          body: High-fidelity Ninja interface, updater metadata, and stability fixes.
+          files: NOVA-AI-platform.zip

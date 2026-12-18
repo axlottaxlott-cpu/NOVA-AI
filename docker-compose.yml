@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - PLATFORM_API_KEY=${PLATFORM_API_KEY}
+      - MESHY_API_KEY=${MESHY_API_KEY}
+      - REPLICATE_API_TOKEN=${REPLICATE_API_TOKEN}
+    volumes:
+      - platform_data:/app/data
+
+  ui:
+    build: .
+    command: streamlit run platform_ui.py --server.address 0.0.0.0 --server.port 8501
+    ports:
+      - "8501:8501"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    depends_on:
+      - api
+
+volumes:
+  platform_data:

@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+streamlit
+openai
+python-dotenv
+duckduckgo-search
+pypdf
+requests
